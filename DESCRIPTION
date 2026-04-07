@@ -1,0 +1,23 @@
+Package: evaltools
+Title: Evaluation Tools for Data Analysis Projects
+Version: 0.0.0.9000
+Authors@R: 
+    person("Athena", "Wong", , "placeholder.com", role = c("aut"))
+    person("Gracie", "Shao", , "placeholder.com", role = c("aut"))
+    person("Raghav", "Vashisht", , "placeholder.com", role = c("aut"))
+    person("Oscar", "Yik", , "oscar1532@outlook.com", role = c("aut", "cre"))
+Description: What the package does (one paragraph).
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Imports: 
+    caret,
+    ggplot2,
+    rlang,
+    stats,
+    tibble
+Suggests: 
+    covr,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
