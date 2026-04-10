@@ -11,9 +11,9 @@ test_that("`split_data` should return a list with train + test dataframes,
   expect_named(result, c("train", "test"))
   expect_s3_class(result$train, "data.frame")
   expect_s3_class(result$test, "data.frame")
-  expect_equal(nrow(result$train), 16)
-  expect_equal(nrow(result$test), 4)
-  expect_equal(combined, df_20$id)
+  expect_equal(nrow(result$train), 8)
+  expect_equal(nrow(result$test), 2)
+  expect_equal(combined, simple_df$id)
 })
 
 # Regular Case
