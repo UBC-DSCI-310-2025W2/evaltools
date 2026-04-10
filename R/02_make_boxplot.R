@@ -1,6 +1,3 @@
-# author: Raghav Vashisht (DSCI 310 Group 04)
-# date: 2026-03-27
-
 #' Boxplot of numeric variables in long format
 #'
 #' Builds a ggplot2 boxplot for exploratory plots where each row is one
@@ -16,6 +13,18 @@
 #' @importFrom rlang .data
 #'
 #' @return A ggplot object.
+#' @examples
+#' df_rate_style <- data.frame(
+#'   Variable = rep(c("HighRate", "LowRate"), each = 4),
+#'   Value = c(0.1, 0.2, 0.15, 0.3, 0.05, 0.12, 0.08, 0.2)
+#' )
+#' p <- evaltools::make_numeric_boxplot(
+#'   df_rate_style,
+#'   title = "Figure 2: Boxplots of HighRate and LowRate",
+#'   x_label_angle_degrees = 30,
+#'   x_label_size = 11
+#' )
+#' p$labels$title
 make_numeric_boxplot <- function(
     data,
     title,
@@ -25,11 +34,7 @@ make_numeric_boxplot <- function(
 ) {
   required <- c("Variable", "Value")
   if (!all(required %in% names(data))) {
-    stop(
-      "data must contain columns: ",
-      paste(required, collapse = ", "),
-      call. = FALSE
-    )
+    stop("data must contain columns: ", paste(required, collapse = ", "), call. = FALSE)
   }
 
   ggplot2::ggplot(data, ggplot2::aes(x = .data[["Variable"]], y = .data[["Value"]])) +

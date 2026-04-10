@@ -12,7 +12,11 @@
 #' result <- split_data(df, 0.8, seed = 123)
 #' result$train
 #' result$test
-split_data <- function(data, split = 0.8, seed = NULL) {
+split_data <- function(
+    data,
+    split = 0.8,
+    seed = NULL
+) {
   if (!is.data.frame(data)) {
     stop("data must be a data frame")
   }
