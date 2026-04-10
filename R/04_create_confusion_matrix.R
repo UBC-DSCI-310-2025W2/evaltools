@@ -23,8 +23,12 @@
 #' results <- create_confusion_matrix(prediction, actual, class_levels, "Yes")
 #' results$table
 #' results$metrics["Accuracy"]
-create_confusion_matrix <- function(pred_test_labels, actual_test_labels, label_levels, positive_label) {
-
+create_confusion_matrix <- function(
+    pred_test_labels,
+    actual_test_labels,
+    label_levels,
+    positive_label
+) {
   if (length(pred_test_labels) == 0 || length(actual_test_labels) == 0) {
     stop("Input vectors cannot be empty.")
   }
@@ -34,7 +38,6 @@ create_confusion_matrix <- function(pred_test_labels, actual_test_labels, label_
   if (any(is.na(pred_test_factor)) || any(is.na(actual_factor))) {
     stop("Inputs cannot contain NAs or values outside the specified label_levels.")
   }
-
 
   cm <- caret::confusionMatrix(
     pred_test_labels,

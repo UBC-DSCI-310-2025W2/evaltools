@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/UBC-DSCI-310-2025W2/evaltools/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/UBC-DSCI-310-2025W2/evaltools/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 The goal of evaltools is to …
