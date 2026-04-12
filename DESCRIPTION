@@ -1,23 +1,32 @@
 Package: evaltools
-Title: Evaluation Tools for Data Analysis Projects
+Title: Evaluation Tools for Classification Analysis Workflows
 Version: 0.0.0.9000
-Authors@R: 
-    person("Athena", "Wong", , "placeholder.com", role = c("aut"))
-    person("Gracie", "Shao", , "placeholder.com", role = c("aut"))
-    person("Raghav", "Vashisht", , "placeholder.com", role = c("aut"))
-    person("Oscar", "Yik", , "oscar1532@outlook.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+Authors@R: c(
+    person("Athena", "Wong", email = "athen@student.ubc.ca",
+           role = c("aut"), comment = c(affiliation = "University of British Columbia")),
+    person("Gracie", "Shao", email = "gracie@student.ubc.ca",
+           role = c("aut"), comment = c(affiliation = "University of British Columbia")),
+    person("Raghav", "Vashisht", email = "raghav@student.ubc.ca",
+           role = c("aut"), comment = c(affiliation = "University of British Columbia")),
+    person("Oscar", "Yik", email = "oscar1532@outlook.com",
+           role = c("aut", "cre"), comment = c(affiliation = "University of British Columbia")))
+Description: Provides helper functions for common steps in binary
+    classification workflows, including train/test splitting, feature
+    scaling using training-set parameters only (to prevent data leakage),
+    confusion matrix construction with per-class metrics, and exploratory
+    boxplot visualisation. Developed as part of the DSCI 310 course project
+    at the University of British Columbia.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
-Imports: 
+Imports:
     caret (>= 7.0-1),
     ggplot2 (>= 3.5.0),
     rlang (>= 1.1.0),
     stats,
-Suggests: 
-    covr (>= 3.6.0),
-    testthat (>= 3.2.0),
     tibble (>= 3.2.0)
+Suggests:
+    covr (>= 3.6.0),
+    testthat (>= 3.2.0)
 Config/testthat/edition: 3
