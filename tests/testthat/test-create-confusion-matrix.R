@@ -1,5 +1,6 @@
 # Regular Case
-test_that("create_confusion_matrix regular case returns correct structure and counts", {
+test_that("`create_confusion_matrix` should return correct true positive/negative
+          calculations and includes Accuracy performance metric based on normal input data", {
   result <- evaltools::create_confusion_matrix(preds, actual, class_levels, positive_label)
 
   expect_type(result, "list")
@@ -26,7 +27,8 @@ test_that("create_confusion_matrix regular case returns correct structure and co
 })
 
 # Regular Case
-test_that("create_confusion_matrix all incorrect case returns correct structure and counts", {
+test_that("`create_confusion_matrix` should return correct true positive/negative
+          calculations and includes Accuracy performance metric based on data that is all false", {
   result <- evaltools::create_confusion_matrix(incorrect_preds, actual, class_levels, positive_label)
 
   expect_type(result, "list")
@@ -49,7 +51,9 @@ test_that("create_confusion_matrix all incorrect case returns correct structure 
 })
 
 # Edge Case
-test_that("create_confusion_matrix missing class returns correct structure and counts", {
+test_that("`create_confusion_matrix` should return correct true positive/negative
+          calculations and includes Accuracy performance metric based on data that is missing
+          a positive class", {
   result <- evaltools::create_confusion_matrix(missing_class_preds, missing_class_actual, class_levels, positive_label)
 
   expect_type(result, "list")
@@ -72,7 +76,9 @@ test_that("create_confusion_matrix missing class returns correct structure and c
 })
 
 # Edge Case
-test_that("create_confusion_matrix large case returns correct structure and counts", {
+test_that("`create_confusion_matrix` should return correct true positive/negative
+          calculations and includes Accuracy performance metric based on data with more
+          than 2 classes", {
   result <- evaltools::create_confusion_matrix(large_preds, large_actual, large_class_levels, large_positive_label)
 
   expect_type(result, "list")
@@ -97,51 +103,61 @@ test_that("create_confusion_matrix large case returns correct structure and coun
 })
 
 # Error Case
-test_that("create_confusion_matrix mismatched lengths returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          predictions and actuals have mismatched lengths", {
   expect_error(evaltools::create_confusion_matrix(missing_class_preds, actual, class_levels, positive_label))
 })
 
 # Error Case
-test_that("create_confusion_matrix pred has NA returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          predictions have NA values", {
   expect_error(evaltools::create_confusion_matrix(na_preds, actual, class_levels, positive_label))
 })
 
 # Error Case
-test_that("create_confusion_matrix actual has NA returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          actuals have NA values", {
   expect_error(evaltools::create_confusion_matrix(preds, na_actual, class_levels, positive_label))
 })
 
 # Error Case
-test_that("create_confusion_matrix levels has NA returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          class labels have NA values", {
   expect_error(evaltools::create_confusion_matrix(preds, actual, na_levels, positive_label))
 })
 
 # Error Case
-test_that("create_confusion_matrix positive label has NA returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          positive label is a NA value", {
   expect_error(evaltools::create_confusion_matrix(preds, actual, class_levels, NA))
 })
 
 # Error Case
-test_that("create_confusion_matrix vector input instead of factor returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          predictions and actuals are vectors instead of factors", {
   expect_error(evaltools::create_confusion_matrix(vector_preds, vector_actual, class_levels, positive_label))
 })
 
 # Error Case
-test_that("create_confusion_matrix zero length pred and actual returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          predictions and actuals have zero length", {
   expect_error(evaltools::create_confusion_matrix(zero_length_preds, zero_length_actual, class_levels, positive_label))
 })
 
 # Error Case
-test_that("create_confusion_matrix incompatible pred and actual returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          predictions and actuals have incompatible values", {
   expect_error(evaltools::create_confusion_matrix(preds, different_actual, class_levels, positive_label))
 })
 
 # Error Case
-test_that("create_confusion_matrix input invalid positive class returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          postive label is an invalid class", {
   expect_error(evaltools::create_confusion_matrix(preds, actual, class_levels, invalid_positive_label))
 })
 
 # Error Case
-test_that("create_confusion_matrix input invalid label levels returns error", {
+test_that("`create_confusion_matrix` should throw an error when input
+          class labels are invalid compared to predictions and actuals", {
   expect_error(evaltools::create_confusion_matrix(preds, actual, invalid_label_levels, positive_label))
 })

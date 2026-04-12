@@ -1,4 +1,6 @@
-test_that("make_numeric_boxplot returns a ggplot with boxplot geom (typical data)", {
+# Regular Case
+test_that("`make_numeric_boxplot` should return a ggplot object with a `GeomBoxplot` layer
+            and a title given normal input title and dataframe", {
   p <- evaltools::make_numeric_boxplot(
     df_two_vars,
     title = "Figure 1: Boxplots of Numeric Features"
@@ -9,7 +11,10 @@ test_that("make_numeric_boxplot returns a ggplot with boxplot geom (typical data
   expect_equal(p$labels$title, "Figure 1: Boxplots of Numeric Features")
 })
 
-test_that("make_numeric_boxplot respects custom x label angle and size (second use case)", {
+# Regular Case
+test_that("`make_numeric_boxplot` should return a ggplot object with a `GeomBoxplot` layer,
+          title, custom x-label angle and size given normal input title and dataframe with additional
+          x-label angle and size inputs", {
   p <- evaltools::make_numeric_boxplot(
     df_bounce_style,
     title = "Figure 2: Boxplots of BounceRates and ExitRates",
@@ -20,13 +25,17 @@ test_that("make_numeric_boxplot respects custom x label angle and size (second u
   expect_equal(p$labels$title, "Figure 2: Boxplots of BounceRates and ExitRates")
 })
 
-test_that("make_numeric_boxplot works with minimal rows per variable (edge case)", {
+# Edge Case
+test_that("`make_numeric_boxplot` should return a ggplot object with a `GeomBoxplot` layer
+          and title given minimal rows in dataframe and title", {
   p <- evaltools::make_numeric_boxplot(df_minimal, title = "Minimal")
   expect_s3_class(p, "ggplot")
   expect_no_error(ggplot2::ggplot_build(p))
 })
 
-test_that("make_numeric_boxplot errors when Variable column is missing", {
+# Error Case
+test_that("`make_numeric_boxplot` should throw an error when Variable column
+          is missing in input dataframe", {
   bad <- data.frame(Value = 1:3)
   expect_error(
     evaltools::make_numeric_boxplot(bad, title = "Bad"),
@@ -34,7 +43,9 @@ test_that("make_numeric_boxplot errors when Variable column is missing", {
   )
 })
 
-test_that("make_numeric_boxplot errors when Value column is missing", {
+# Error Case
+test_that("`make_numeric_boxplot` should throw an error when Value column
+          is missing in input dataframe", {
   bad <- data.frame(Variable = c("a", "b"))
   expect_error(
     evaltools::make_numeric_boxplot(bad, title = "Bad"),

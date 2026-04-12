@@ -21,16 +21,22 @@
 #' result <- scale_with_train_params(train, test)
 #' result$X_train_scaled
 #' result$X_test_scaled
-scale_with_train_params <- function(X_train, X_test) {
+scale_with_train_params <- function(
+    X_train,
+    X_test
+) {
   if (!is.data.frame(X_train)) {
     stop("`X_train` must be a data frame.")
   }
+
   if (!is.data.frame(X_test)) {
     stop("`X_test` must be a data frame.")
   }
+
   if (!identical(colnames(X_train), colnames(X_test))) {
     stop("`X_train` and `X_test` must have the same column names in the same order.")
   }
+
   if (nrow(X_train) == 0) {
     stop("`X_train` must not be empty.")
   }
